@@ -1,0 +1,57 @@
+{
+  "name": "ocsf-ui-renderer",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "description": "A representation layer / visualization for the OCSF Findings category (schema.ocsf.io)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "build:lib": "vite build --config vite.library.config.ts && tsc -p tsconfig.library.json",
+    "build:demo": "tsc -b && vite build --mode demo",
+    "prepack": "npm run build:lib",
+    "preview:demo": "vite preview --mode demo",
+    "dev:demo": "vite --mode demo",
+    "schema:generate": "node scripts/generate-schema.mjs",
+    "schema:check": "node scripts/check-schema-version.mjs",
+    "test:render": "node --experimental-strip-types scripts/verify-render.mjs",
+    "test:browser": "node scripts/verify-browser.mjs"
+  },
+  "devDependencies": {
+    "@cloudscape-design/components": "3.0.1442",
+    "@cloudscape-design/design-tokens": "3.0.121",
+    "@cloudscape-design/global-styles": "1.0.73",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "@vitejs/plugin-react": "^5.2.0",
+    "playwright": "1.66.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.6"
+  },
+  "files": [
+    "dist-lib",
+    "README.md",
+    "COMPATIBILITY.md",
+    "reference/ocsf"
+  ],
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/types/library/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/types/library/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./style.css": "./dist-lib/style.css"
+  },
+  "peerDependencies": {
+    "@cloudscape-design/global-styles": "^1.0.73",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

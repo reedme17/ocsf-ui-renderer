@@ -1,0 +1,18 @@
+name: Check OCSF schema updates
+on:
+  schedule:
+    - cron: '15 14 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stable-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run schema:check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

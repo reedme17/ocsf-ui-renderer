@@ -1,0 +1,4301 @@
+{
+  "source": "https://github.com/ocsf/ocsf-schema/tree/v1.10.0",
+  "version": "1.10.0",
+  "classes": {
+    "2002": {
+      "name": "Vulnerability Finding",
+      "attributes": {
+        "action": {
+          "label": "Action",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "action_id": {
+          "label": "Action ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Denied",
+            "3": "Observed",
+            "4": "Modified",
+            "99": "Other"
+          }
+        },
+        "activity_id": {
+          "label": "Activity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Create",
+            "2": "Update",
+            "3": "Close",
+            "99": "Other"
+          }
+        },
+        "activity_name": {
+          "label": "Activity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "actor": {
+          "label": "Actor",
+          "type": "actor",
+          "array": false,
+          "requirement": "optional"
+        },
+        "additional_firewall_rules": {
+          "label": "Additional Security Control Rules",
+          "type": "firewall_rule_evaluation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "api": {
+          "label": "API Details",
+          "type": "api",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee": {
+          "label": "Assignee",
+          "type": "user",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee_group": {
+          "label": "Assignee Group",
+          "type": "group",
+          "array": false,
+          "requirement": "optional"
+        },
+        "attacks": {
+          "label": "MITRE ATT&CK® and ATLAS™ Details",
+          "type": "attack",
+          "array": true,
+          "requirement": "optional"
+        },
+        "attestation_list": {
+          "label": "Attestation List",
+          "type": "attestation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "authorizations": {
+          "label": "Authorization Information",
+          "type": "authorization",
+          "array": true,
+          "requirement": "optional"
+        },
+        "category_name": {
+          "label": "Category",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "category_uid": {
+          "label": "Category ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Uncategorized"
+          }
+        },
+        "class_name": {
+          "label": "Class",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "class_uid": {
+          "label": "Class ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Base Event"
+          }
+        },
+        "cloud": {
+          "label": "Cloud",
+          "type": "cloud",
+          "array": false,
+          "requirement": "required"
+        },
+        "comment": {
+          "label": "Comment",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence": {
+          "label": "Confidence",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence_id": {
+          "label": "Confidence ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "99": "Other"
+          }
+        },
+        "confidence_score": {
+          "label": "Confidence Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "count": {
+          "label": "Count",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "device": {
+          "label": "Device",
+          "type": "device",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition": {
+          "label": "Disposition",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition_id": {
+          "label": "Disposition ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Blocked",
+            "3": "Quarantined",
+            "4": "Isolated",
+            "5": "Deleted",
+            "6": "Dropped",
+            "7": "Custom Action",
+            "8": "Approved",
+            "9": "Restored",
+            "10": "Exonerated",
+            "11": "Corrected",
+            "12": "Partially Corrected",
+            "13": "Uncorrected",
+            "14": "Delayed",
+            "15": "Detected",
+            "16": "No Action",
+            "17": "Logged",
+            "18": "Tagged",
+            "19": "Alert",
+            "20": "Count",
+            "21": "Reset",
+            "22": "Captcha",
+            "23": "Challenge",
+            "24": "Access Revoked",
+            "25": "Rejected",
+            "26": "Unauthorized",
+            "27": "Error",
+            "99": "Other"
+          }
+        },
+        "duration": {
+          "label": "Duration Milliseconds",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time": {
+          "label": "End Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time_dt": {
+          "label": "End Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "enrichments": {
+          "label": "Enrichments",
+          "type": "enrichment",
+          "array": true,
+          "requirement": "optional"
+        },
+        "finding_info": {
+          "label": "Finding Information",
+          "type": "finding_info",
+          "array": false,
+          "requirement": "required"
+        },
+        "firewall_rule": {
+          "label": "Security Control Rule",
+          "type": "firewall_rule",
+          "array": false,
+          "requirement": "optional"
+        },
+        "impact": {
+          "label": "Impact",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "impact_id": {
+          "label": "Impact ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "impact_score": {
+          "label": "Impact Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_alert": {
+          "label": "Alert",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_declared_incident": {
+          "label": "Declared Incident",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_suspected_breach": {
+          "label": "Suspected Breach",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "malware": {
+          "label": "Malware",
+          "type": "malware",
+          "array": true,
+          "requirement": "optional"
+        },
+        "malware_scan_info": {
+          "label": "Malware Scan Info",
+          "type": "malware_scan_info",
+          "array": false,
+          "requirement": "optional"
+        },
+        "message": {
+          "label": "Message",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "metadata": {
+          "label": "Metadata",
+          "type": "metadata",
+          "array": false,
+          "requirement": "required"
+        },
+        "notes": {
+          "label": "Notes",
+          "type": "note",
+          "array": true,
+          "requirement": "optional"
+        },
+        "observables": {
+          "label": "Observables",
+          "type": "observable",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "osint": {
+          "label": "OSINT",
+          "type": "osint",
+          "array": true,
+          "requirement": "required"
+        },
+        "physical_site": {
+          "label": "Physical Site",
+          "type": "physical_site",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "policy": {
+          "label": "Policy",
+          "type": "policy",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority": {
+          "label": "Priority",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority_id": {
+          "label": "Priority ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "raw_data": {
+          "label": "Raw Data",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_hash": {
+          "label": "Raw Data Hash",
+          "type": "fingerprint",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_size": {
+          "label": "Raw Data Size",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "resource": {
+          "label": "Resource",
+          "type": "resource_details",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "resources": {
+          "label": "Affected Resources",
+          "type": "resource_details",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "risk_details": {
+          "label": "Risk Details",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level": {
+          "label": "Risk Level",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level_id": {
+          "label": "Risk Level ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Info",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "risk_score": {
+          "label": "Risk Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity": {
+          "label": "Severity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity_id": {
+          "label": "Severity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Informational",
+            "2": "Low",
+            "3": "Medium",
+            "4": "High",
+            "5": "Critical",
+            "6": "Fatal",
+            "99": "Other"
+          }
+        },
+        "src_url": {
+          "label": "Source URL",
+          "type": "url_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "start_time": {
+          "label": "Start Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "start_time_dt": {
+          "label": "Start Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "status": {
+          "label": "Status",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "status_code": {
+          "label": "Status Code",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_detail": {
+          "label": "Status Detail",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_id": {
+          "label": "Status ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "New",
+            "2": "In Progress",
+            "3": "Suppressed",
+            "4": "Resolved",
+            "5": "Archived",
+            "6": "Deleted",
+            "99": "Other"
+          }
+        },
+        "ticket": {
+          "label": "Ticket",
+          "type": "ticket",
+          "array": false,
+          "requirement": "optional"
+        },
+        "tickets": {
+          "label": "Tickets",
+          "type": "ticket",
+          "array": true,
+          "requirement": "optional"
+        },
+        "time": {
+          "label": "Event Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "time_dt": {
+          "label": "Event Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "timezone_offset": {
+          "label": "Timezone Offset",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "type_name": {
+          "label": "Type Name",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "type_uid": {
+          "label": "Type ID",
+          "type": "long_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "unmapped": {
+          "label": "Unmapped Data",
+          "type": "object",
+          "array": false,
+          "requirement": "optional"
+        },
+        "vendor_attributes": {
+          "label": "Vendor Attributes",
+          "type": "vendor_attributes",
+          "array": false,
+          "requirement": "optional"
+        },
+        "verdict": {
+          "label": "Verdict",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "verdict_id": {
+          "label": "Verdict ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "False Positive",
+            "2": "True Positive",
+            "3": "Disregard",
+            "4": "Suspicious",
+            "5": "Benign",
+            "6": "Test",
+            "7": "Insufficient Data",
+            "8": "Security Risk",
+            "9": "Managed Externally",
+            "10": "Duplicate",
+            "99": "Other"
+          }
+        },
+        "vulnerabilities": {
+          "label": "Vulnerabilities",
+          "type": "vulnerability",
+          "array": true,
+          "requirement": "required"
+        }
+      },
+      "profiles": [
+        "cloud",
+        "datetime",
+        "host",
+        "incident",
+        "osint",
+        "physical_site",
+        "record_integrity",
+        "security_control"
+      ]
+    },
+    "2003": {
+      "name": "Compliance Finding",
+      "attributes": {
+        "action": {
+          "label": "Action",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "action_id": {
+          "label": "Action ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Denied",
+            "3": "Observed",
+            "4": "Modified",
+            "99": "Other"
+          }
+        },
+        "activity_id": {
+          "label": "Activity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Create",
+            "2": "Update",
+            "3": "Close",
+            "99": "Other"
+          }
+        },
+        "activity_name": {
+          "label": "Activity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "actor": {
+          "label": "Actor",
+          "type": "actor",
+          "array": false,
+          "requirement": "optional"
+        },
+        "additional_firewall_rules": {
+          "label": "Additional Security Control Rules",
+          "type": "firewall_rule_evaluation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "api": {
+          "label": "API Details",
+          "type": "api",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee": {
+          "label": "Assignee",
+          "type": "user",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee_group": {
+          "label": "Assignee Group",
+          "type": "group",
+          "array": false,
+          "requirement": "optional"
+        },
+        "attacks": {
+          "label": "MITRE ATT&CK® and ATLAS™ Details",
+          "type": "attack",
+          "array": true,
+          "requirement": "optional"
+        },
+        "attestation_list": {
+          "label": "Attestation List",
+          "type": "attestation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "authorizations": {
+          "label": "Authorization Information",
+          "type": "authorization",
+          "array": true,
+          "requirement": "optional"
+        },
+        "category_name": {
+          "label": "Category",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "category_uid": {
+          "label": "Category ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Uncategorized"
+          }
+        },
+        "class_name": {
+          "label": "Class",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "class_uid": {
+          "label": "Class ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Base Event"
+          }
+        },
+        "cloud": {
+          "label": "Cloud",
+          "type": "cloud",
+          "array": false,
+          "requirement": "required"
+        },
+        "comment": {
+          "label": "Comment",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "compliance": {
+          "label": "Compliance",
+          "type": "compliance",
+          "array": false,
+          "requirement": "required"
+        },
+        "confidence": {
+          "label": "Confidence",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence_id": {
+          "label": "Confidence ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "99": "Other"
+          }
+        },
+        "confidence_score": {
+          "label": "Confidence Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "count": {
+          "label": "Count",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "device": {
+          "label": "Device",
+          "type": "device",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition": {
+          "label": "Disposition",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition_id": {
+          "label": "Disposition ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Blocked",
+            "3": "Quarantined",
+            "4": "Isolated",
+            "5": "Deleted",
+            "6": "Dropped",
+            "7": "Custom Action",
+            "8": "Approved",
+            "9": "Restored",
+            "10": "Exonerated",
+            "11": "Corrected",
+            "12": "Partially Corrected",
+            "13": "Uncorrected",
+            "14": "Delayed",
+            "15": "Detected",
+            "16": "No Action",
+            "17": "Logged",
+            "18": "Tagged",
+            "19": "Alert",
+            "20": "Count",
+            "21": "Reset",
+            "22": "Captcha",
+            "23": "Challenge",
+            "24": "Access Revoked",
+            "25": "Rejected",
+            "26": "Unauthorized",
+            "27": "Error",
+            "99": "Other"
+          }
+        },
+        "duration": {
+          "label": "Duration Milliseconds",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time": {
+          "label": "End Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time_dt": {
+          "label": "End Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "enrichments": {
+          "label": "Enrichments",
+          "type": "enrichment",
+          "array": true,
+          "requirement": "optional"
+        },
+        "evidences": {
+          "label": "Evidence Artifacts",
+          "type": "evidences",
+          "array": true,
+          "requirement": "optional"
+        },
+        "finding_info": {
+          "label": "Finding Information",
+          "type": "finding_info",
+          "array": false,
+          "requirement": "required"
+        },
+        "firewall_rule": {
+          "label": "Security Control Rule",
+          "type": "firewall_rule",
+          "array": false,
+          "requirement": "optional"
+        },
+        "impact": {
+          "label": "Impact",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "impact_id": {
+          "label": "Impact ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "impact_score": {
+          "label": "Impact Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_alert": {
+          "label": "Alert",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_declared_incident": {
+          "label": "Declared Incident",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_suspected_breach": {
+          "label": "Suspected Breach",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "malware": {
+          "label": "Malware",
+          "type": "malware",
+          "array": true,
+          "requirement": "optional"
+        },
+        "malware_scan_info": {
+          "label": "Malware Scan Info",
+          "type": "malware_scan_info",
+          "array": false,
+          "requirement": "optional"
+        },
+        "message": {
+          "label": "Message",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "metadata": {
+          "label": "Metadata",
+          "type": "metadata",
+          "array": false,
+          "requirement": "required"
+        },
+        "notes": {
+          "label": "Notes",
+          "type": "note",
+          "array": true,
+          "requirement": "optional"
+        },
+        "observables": {
+          "label": "Observables",
+          "type": "observable",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "osint": {
+          "label": "OSINT",
+          "type": "osint",
+          "array": true,
+          "requirement": "required"
+        },
+        "physical_site": {
+          "label": "Physical Site",
+          "type": "physical_site",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "policy": {
+          "label": "Policy",
+          "type": "policy",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority": {
+          "label": "Priority",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority_id": {
+          "label": "Priority ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "raw_data": {
+          "label": "Raw Data",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_hash": {
+          "label": "Raw Data Hash",
+          "type": "fingerprint",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_size": {
+          "label": "Raw Data Size",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "remediation": {
+          "label": "Remediation Guidance",
+          "type": "remediation",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "resource": {
+          "label": "Resource",
+          "type": "resource_details",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "resources": {
+          "label": "Affected Resources",
+          "type": "resource_details",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "risk_details": {
+          "label": "Risk Details",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level": {
+          "label": "Risk Level",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level_id": {
+          "label": "Risk Level ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Info",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "risk_score": {
+          "label": "Risk Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity": {
+          "label": "Severity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity_id": {
+          "label": "Severity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Informational",
+            "2": "Low",
+            "3": "Medium",
+            "4": "High",
+            "5": "Critical",
+            "6": "Fatal",
+            "99": "Other"
+          }
+        },
+        "src_url": {
+          "label": "Source URL",
+          "type": "url_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "start_time": {
+          "label": "Start Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "start_time_dt": {
+          "label": "Start Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "status": {
+          "label": "Status",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "status_code": {
+          "label": "Status Code",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_detail": {
+          "label": "Status Detail",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_id": {
+          "label": "Status ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "New",
+            "2": "In Progress",
+            "3": "Suppressed",
+            "4": "Resolved",
+            "5": "Archived",
+            "6": "Deleted",
+            "99": "Other"
+          }
+        },
+        "ticket": {
+          "label": "Ticket",
+          "type": "ticket",
+          "array": false,
+          "requirement": "optional"
+        },
+        "tickets": {
+          "label": "Tickets",
+          "type": "ticket",
+          "array": true,
+          "requirement": "optional"
+        },
+        "time": {
+          "label": "Event Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "time_dt": {
+          "label": "Event Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "timezone_offset": {
+          "label": "Timezone Offset",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "type_name": {
+          "label": "Type Name",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "type_uid": {
+          "label": "Type ID",
+          "type": "long_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "unmapped": {
+          "label": "Unmapped Data",
+          "type": "object",
+          "array": false,
+          "requirement": "optional"
+        },
+        "vendor_attributes": {
+          "label": "Vendor Attributes",
+          "type": "vendor_attributes",
+          "array": false,
+          "requirement": "optional"
+        },
+        "verdict": {
+          "label": "Verdict",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "verdict_id": {
+          "label": "Verdict ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "False Positive",
+            "2": "True Positive",
+            "3": "Disregard",
+            "4": "Suspicious",
+            "5": "Benign",
+            "6": "Test",
+            "7": "Insufficient Data",
+            "8": "Security Risk",
+            "9": "Managed Externally",
+            "10": "Duplicate",
+            "99": "Other"
+          }
+        }
+      },
+      "profiles": [
+        "cloud",
+        "datetime",
+        "host",
+        "incident",
+        "osint",
+        "physical_site",
+        "record_integrity",
+        "security_control"
+      ]
+    },
+    "2004": {
+      "name": "Detection Finding",
+      "attributes": {
+        "action": {
+          "label": "Action",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "action_id": {
+          "label": "Action ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Denied",
+            "3": "Observed",
+            "4": "Modified",
+            "99": "Other"
+          }
+        },
+        "activity_id": {
+          "label": "Activity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Create",
+            "2": "Update",
+            "3": "Close",
+            "99": "Other"
+          }
+        },
+        "activity_name": {
+          "label": "Activity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "actor": {
+          "label": "Actor",
+          "type": "actor",
+          "array": false,
+          "requirement": "optional"
+        },
+        "additional_firewall_rules": {
+          "label": "Additional Security Control Rules",
+          "type": "firewall_rule_evaluation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "anomaly_analyses": {
+          "label": "Anomaly Analyses",
+          "type": "anomaly_analysis",
+          "array": true,
+          "requirement": "optional"
+        },
+        "api": {
+          "label": "API Details",
+          "type": "api",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee": {
+          "label": "Assignee",
+          "type": "user",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee_group": {
+          "label": "Assignee Group",
+          "type": "group",
+          "array": false,
+          "requirement": "optional"
+        },
+        "attacks": {
+          "label": "MITRE ATT&CK® and ATLAS™ Details",
+          "type": "attack",
+          "array": true,
+          "requirement": "optional"
+        },
+        "attestation_list": {
+          "label": "Attestation List",
+          "type": "attestation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "authorizations": {
+          "label": "Authorization Information",
+          "type": "authorization",
+          "array": true,
+          "requirement": "optional"
+        },
+        "category_name": {
+          "label": "Category",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "category_uid": {
+          "label": "Category ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Uncategorized"
+          }
+        },
+        "class_name": {
+          "label": "Class",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "class_uid": {
+          "label": "Class ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Base Event"
+          }
+        },
+        "cloud": {
+          "label": "Cloud",
+          "type": "cloud",
+          "array": false,
+          "requirement": "required"
+        },
+        "comment": {
+          "label": "Comment",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence": {
+          "label": "Confidence",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence_id": {
+          "label": "Confidence ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "99": "Other"
+          }
+        },
+        "confidence_score": {
+          "label": "Confidence Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "count": {
+          "label": "Count",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "device": {
+          "label": "Device",
+          "type": "device",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition": {
+          "label": "Disposition",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition_id": {
+          "label": "Disposition ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Blocked",
+            "3": "Quarantined",
+            "4": "Isolated",
+            "5": "Deleted",
+            "6": "Dropped",
+            "7": "Custom Action",
+            "8": "Approved",
+            "9": "Restored",
+            "10": "Exonerated",
+            "11": "Corrected",
+            "12": "Partially Corrected",
+            "13": "Uncorrected",
+            "14": "Delayed",
+            "15": "Detected",
+            "16": "No Action",
+            "17": "Logged",
+            "18": "Tagged",
+            "19": "Alert",
+            "20": "Count",
+            "21": "Reset",
+            "22": "Captcha",
+            "23": "Challenge",
+            "24": "Access Revoked",
+            "25": "Rejected",
+            "26": "Unauthorized",
+            "27": "Error",
+            "99": "Other"
+          }
+        },
+        "duration": {
+          "label": "Duration Milliseconds",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time": {
+          "label": "End Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time_dt": {
+          "label": "End Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "enrichments": {
+          "label": "Enrichments",
+          "type": "enrichment",
+          "array": true,
+          "requirement": "optional"
+        },
+        "evidences": {
+          "label": "Evidence Artifacts",
+          "type": "evidences",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "finding_info": {
+          "label": "Finding Information",
+          "type": "finding_info",
+          "array": false,
+          "requirement": "required"
+        },
+        "firewall_rule": {
+          "label": "Security Control Rule",
+          "type": "firewall_rule",
+          "array": false,
+          "requirement": "optional"
+        },
+        "impact": {
+          "label": "Impact",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "impact_id": {
+          "label": "Impact ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "impact_score": {
+          "label": "Impact Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_alert": {
+          "label": "Alert",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_declared_incident": {
+          "label": "Declared Incident",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_suspected_breach": {
+          "label": "Suspected Breach",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "likelihood": {
+          "label": "Likelihood",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "likelihood_id": {
+          "label": "Likelihood ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Unknown",
+            "1": "Very Low",
+            "2": "Low",
+            "3": "Moderate",
+            "4": "High",
+            "5": "Very High",
+            "99": "Other"
+          }
+        },
+        "likelihood_score": {
+          "label": "Likelihood Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "malware": {
+          "label": "Malware",
+          "type": "malware",
+          "array": true,
+          "requirement": "optional"
+        },
+        "malware_scan_info": {
+          "label": "Malware Scan Info",
+          "type": "malware_scan_info",
+          "array": false,
+          "requirement": "optional"
+        },
+        "message": {
+          "label": "Message",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "metadata": {
+          "label": "Metadata",
+          "type": "metadata",
+          "array": false,
+          "requirement": "required"
+        },
+        "notes": {
+          "label": "Notes",
+          "type": "note",
+          "array": true,
+          "requirement": "optional"
+        },
+        "observables": {
+          "label": "Observables",
+          "type": "observable",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "osint": {
+          "label": "OSINT",
+          "type": "osint",
+          "array": true,
+          "requirement": "required"
+        },
+        "physical_site": {
+          "label": "Physical Site",
+          "type": "physical_site",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "policy": {
+          "label": "Policy",
+          "type": "policy",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority": {
+          "label": "Priority",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority_id": {
+          "label": "Priority ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "raw_data": {
+          "label": "Raw Data",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_hash": {
+          "label": "Raw Data Hash",
+          "type": "fingerprint",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_size": {
+          "label": "Raw Data Size",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "remediation": {
+          "label": "Remediation Guidance",
+          "type": "remediation",
+          "array": false,
+          "requirement": "optional"
+        },
+        "resources": {
+          "label": "Affected Resources",
+          "type": "resource_details",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "risk_details": {
+          "label": "Risk Details",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level": {
+          "label": "Risk Level",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level_id": {
+          "label": "Risk Level ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Info",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "risk_score": {
+          "label": "Risk Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity": {
+          "label": "Severity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity_id": {
+          "label": "Severity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Informational",
+            "2": "Low",
+            "3": "Medium",
+            "4": "High",
+            "5": "Critical",
+            "6": "Fatal",
+            "99": "Other"
+          }
+        },
+        "src_url": {
+          "label": "Source URL",
+          "type": "url_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "start_time": {
+          "label": "Start Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "start_time_dt": {
+          "label": "Start Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "status": {
+          "label": "Status",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "status_code": {
+          "label": "Status Code",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_detail": {
+          "label": "Status Detail",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_id": {
+          "label": "Status ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "New",
+            "2": "In Progress",
+            "3": "Suppressed",
+            "4": "Resolved",
+            "5": "Archived",
+            "6": "Deleted",
+            "99": "Other"
+          }
+        },
+        "ticket": {
+          "label": "Ticket",
+          "type": "ticket",
+          "array": false,
+          "requirement": "optional"
+        },
+        "tickets": {
+          "label": "Tickets",
+          "type": "ticket",
+          "array": true,
+          "requirement": "optional"
+        },
+        "time": {
+          "label": "Event Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "time_dt": {
+          "label": "Event Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "timezone_offset": {
+          "label": "Timezone Offset",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "type_name": {
+          "label": "Type Name",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "type_uid": {
+          "label": "Type ID",
+          "type": "long_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "unmapped": {
+          "label": "Unmapped Data",
+          "type": "object",
+          "array": false,
+          "requirement": "optional"
+        },
+        "vendor_attributes": {
+          "label": "Vendor Attributes",
+          "type": "vendor_attributes",
+          "array": false,
+          "requirement": "optional"
+        },
+        "verdict": {
+          "label": "Verdict",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "verdict_id": {
+          "label": "Verdict ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "False Positive",
+            "2": "True Positive",
+            "3": "Disregard",
+            "4": "Suspicious",
+            "5": "Benign",
+            "6": "Test",
+            "7": "Insufficient Data",
+            "8": "Security Risk",
+            "9": "Managed Externally",
+            "10": "Duplicate",
+            "99": "Other"
+          }
+        },
+        "vulnerabilities": {
+          "label": "Vulnerabilities",
+          "type": "vulnerability",
+          "array": true,
+          "requirement": "optional"
+        }
+      },
+      "profiles": [
+        "cloud",
+        "datetime",
+        "host",
+        "incident",
+        "osint",
+        "physical_site",
+        "record_integrity",
+        "security_control"
+      ]
+    },
+    "2005": {
+      "name": "Incident Finding",
+      "attributes": {
+        "action": {
+          "label": "Action",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "action_id": {
+          "label": "Action ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Denied",
+            "3": "Observed",
+            "4": "Modified",
+            "99": "Other"
+          }
+        },
+        "activity_id": {
+          "label": "Activity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Create",
+            "2": "Update",
+            "3": "Close",
+            "99": "Other"
+          }
+        },
+        "activity_name": {
+          "label": "Activity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "actor": {
+          "label": "Actor",
+          "type": "actor",
+          "array": false,
+          "requirement": "optional"
+        },
+        "additional_firewall_rules": {
+          "label": "Additional Security Control Rules",
+          "type": "firewall_rule_evaluation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "api": {
+          "label": "API Details",
+          "type": "api",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee": {
+          "label": "Assignee",
+          "type": "user",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "assignee_group": {
+          "label": "Assignee Group",
+          "type": "group",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "attacks": {
+          "label": "MITRE ATT&CK® and ATLAS™ Details",
+          "type": "attack",
+          "array": true,
+          "requirement": "optional"
+        },
+        "attestation_list": {
+          "label": "Attestation List",
+          "type": "attestation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "authorizations": {
+          "label": "Authorization Information",
+          "type": "authorization",
+          "array": true,
+          "requirement": "optional"
+        },
+        "category_name": {
+          "label": "Category",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "category_uid": {
+          "label": "Category ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Uncategorized"
+          }
+        },
+        "class_name": {
+          "label": "Class",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "class_uid": {
+          "label": "Class ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Base Event"
+          }
+        },
+        "cloud": {
+          "label": "Cloud",
+          "type": "cloud",
+          "array": false,
+          "requirement": "required"
+        },
+        "comment": {
+          "label": "Comment",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence": {
+          "label": "Confidence",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence_id": {
+          "label": "Confidence ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "99": "Other"
+          }
+        },
+        "confidence_score": {
+          "label": "Confidence Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "count": {
+          "label": "Count",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "desc": {
+          "label": "Description",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "device": {
+          "label": "Device",
+          "type": "device",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "disposition": {
+          "label": "Disposition",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition_id": {
+          "label": "Disposition ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Blocked",
+            "3": "Quarantined",
+            "4": "Isolated",
+            "5": "Deleted",
+            "6": "Dropped",
+            "7": "Custom Action",
+            "8": "Approved",
+            "9": "Restored",
+            "10": "Exonerated",
+            "11": "Corrected",
+            "12": "Partially Corrected",
+            "13": "Uncorrected",
+            "14": "Delayed",
+            "15": "Detected",
+            "16": "No Action",
+            "17": "Logged",
+            "18": "Tagged",
+            "19": "Alert",
+            "20": "Count",
+            "21": "Reset",
+            "22": "Captcha",
+            "23": "Challenge",
+            "24": "Access Revoked",
+            "25": "Rejected",
+            "26": "Unauthorized",
+            "27": "Error",
+            "99": "Other"
+          }
+        },
+        "duration": {
+          "label": "Duration Milliseconds",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time": {
+          "label": "End Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time_dt": {
+          "label": "End Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "enrichments": {
+          "label": "Enrichments",
+          "type": "enrichment",
+          "array": true,
+          "requirement": "optional"
+        },
+        "finding_info_list": {
+          "label": "Finding Information List",
+          "type": "finding_info",
+          "array": true,
+          "requirement": "required"
+        },
+        "firewall_rule": {
+          "label": "Security Control Rule",
+          "type": "firewall_rule",
+          "array": false,
+          "requirement": "optional"
+        },
+        "impact": {
+          "label": "Impact",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "impact_id": {
+          "label": "Impact ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "impact_score": {
+          "label": "Impact Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_alert": {
+          "label": "Alert",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_declared_incident": {
+          "label": "Declared Incident",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_suspected_breach": {
+          "label": "Suspected Breach",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "malware": {
+          "label": "Malware",
+          "type": "malware",
+          "array": true,
+          "requirement": "optional"
+        },
+        "malware_scan_info": {
+          "label": "Malware Scan Info",
+          "type": "malware_scan_info",
+          "array": false,
+          "requirement": "optional"
+        },
+        "message": {
+          "label": "Message",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "metadata": {
+          "label": "Metadata",
+          "type": "metadata",
+          "array": false,
+          "requirement": "required"
+        },
+        "notes": {
+          "label": "Notes",
+          "type": "note",
+          "array": true,
+          "requirement": "optional"
+        },
+        "observables": {
+          "label": "Observables",
+          "type": "observable",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "osint": {
+          "label": "OSINT",
+          "type": "osint",
+          "array": true,
+          "requirement": "required"
+        },
+        "physical_site": {
+          "label": "Physical Site",
+          "type": "physical_site",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "policy": {
+          "label": "Policy",
+          "type": "policy",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority": {
+          "label": "Priority",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority_id": {
+          "label": "Priority ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "raw_data": {
+          "label": "Raw Data",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_hash": {
+          "label": "Raw Data Hash",
+          "type": "fingerprint",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_size": {
+          "label": "Raw Data Size",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "resolved_time": {
+          "label": "Resolved Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "resolved_time_dt": {
+          "label": "Resolved Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "risk_details": {
+          "label": "Risk Details",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level": {
+          "label": "Risk Level",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level_id": {
+          "label": "Risk Level ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Info",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "risk_score": {
+          "label": "Risk Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity": {
+          "label": "Severity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity_id": {
+          "label": "Severity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Informational",
+            "2": "Low",
+            "3": "Medium",
+            "4": "High",
+            "5": "Critical",
+            "6": "Fatal",
+            "99": "Other"
+          }
+        },
+        "src_url": {
+          "label": "Source URL",
+          "type": "url_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "start_time": {
+          "label": "Start Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "start_time_dt": {
+          "label": "Start Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "status": {
+          "label": "Status",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_code": {
+          "label": "Status Code",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_detail": {
+          "label": "Status Detail",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_id": {
+          "label": "Status ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "New",
+            "2": "In Progress",
+            "3": "On Hold",
+            "4": "Resolved",
+            "5": "Closed",
+            "99": "Other"
+          }
+        },
+        "ticket": {
+          "label": "Ticket",
+          "type": "ticket",
+          "array": false,
+          "requirement": "optional"
+        },
+        "tickets": {
+          "label": "Tickets",
+          "type": "ticket",
+          "array": true,
+          "requirement": "optional"
+        },
+        "time": {
+          "label": "Event Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "time_dt": {
+          "label": "Event Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "timezone_offset": {
+          "label": "Timezone Offset",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "type_name": {
+          "label": "Type Name",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "type_uid": {
+          "label": "Type ID",
+          "type": "long_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "unmapped": {
+          "label": "Unmapped Data",
+          "type": "object",
+          "array": false,
+          "requirement": "optional"
+        },
+        "vendor_attributes": {
+          "label": "Vendor Attributes",
+          "type": "vendor_attributes",
+          "array": false,
+          "requirement": "optional"
+        },
+        "verdict": {
+          "label": "Verdict",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "verdict_id": {
+          "label": "Verdict ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "False Positive",
+            "2": "True Positive",
+            "3": "Disregard",
+            "4": "Suspicious",
+            "5": "Benign",
+            "6": "Test",
+            "7": "Insufficient Data",
+            "8": "Security Risk",
+            "9": "Managed Externally",
+            "10": "Duplicate",
+            "99": "Other"
+          }
+        }
+      },
+      "profiles": [
+        "cloud",
+        "datetime",
+        "host",
+        "incident",
+        "osint",
+        "physical_site",
+        "record_integrity",
+        "security_control"
+      ]
+    },
+    "2006": {
+      "name": "Data Security Finding",
+      "attributes": {
+        "action": {
+          "label": "Action",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "action_id": {
+          "label": "Action ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Denied",
+            "3": "Observed",
+            "4": "Modified",
+            "99": "Other"
+          }
+        },
+        "activity_id": {
+          "label": "Activity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Create",
+            "2": "Update",
+            "3": "Close",
+            "4": "Suppressed",
+            "99": "Other"
+          }
+        },
+        "activity_name": {
+          "label": "Activity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "actor": {
+          "label": "Actor",
+          "type": "actor",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "additional_firewall_rules": {
+          "label": "Additional Security Control Rules",
+          "type": "firewall_rule_evaluation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "api": {
+          "label": "API Details",
+          "type": "api",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee": {
+          "label": "Assignee",
+          "type": "user",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee_group": {
+          "label": "Assignee Group",
+          "type": "group",
+          "array": false,
+          "requirement": "optional"
+        },
+        "attacks": {
+          "label": "MITRE ATT&CK® and ATLAS™ Details",
+          "type": "attack",
+          "array": true,
+          "requirement": "optional"
+        },
+        "attestation_list": {
+          "label": "Attestation List",
+          "type": "attestation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "authorizations": {
+          "label": "Authorization Information",
+          "type": "authorization",
+          "array": true,
+          "requirement": "optional"
+        },
+        "category_name": {
+          "label": "Category",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "category_uid": {
+          "label": "Category ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Uncategorized"
+          }
+        },
+        "class_name": {
+          "label": "Class",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "class_uid": {
+          "label": "Class ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Base Event"
+          }
+        },
+        "cloud": {
+          "label": "Cloud",
+          "type": "cloud",
+          "array": false,
+          "requirement": "required"
+        },
+        "comment": {
+          "label": "Comment",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence": {
+          "label": "Confidence",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence_id": {
+          "label": "Confidence ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "99": "Other"
+          }
+        },
+        "confidence_score": {
+          "label": "Confidence Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "count": {
+          "label": "Count",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "data_security": {
+          "label": "Data Security",
+          "type": "data_security",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "database": {
+          "label": "Database",
+          "type": "database",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "databucket": {
+          "label": "Databucket",
+          "type": "databucket",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "device": {
+          "label": "Device",
+          "type": "device",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "disposition": {
+          "label": "Disposition",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition_id": {
+          "label": "Disposition ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Blocked",
+            "3": "Quarantined",
+            "4": "Isolated",
+            "5": "Deleted",
+            "6": "Dropped",
+            "7": "Custom Action",
+            "8": "Approved",
+            "9": "Restored",
+            "10": "Exonerated",
+            "11": "Corrected",
+            "12": "Partially Corrected",
+            "13": "Uncorrected",
+            "14": "Delayed",
+            "15": "Detected",
+            "16": "No Action",
+            "17": "Logged",
+            "18": "Tagged",
+            "19": "Alert",
+            "20": "Count",
+            "21": "Reset",
+            "22": "Captcha",
+            "23": "Challenge",
+            "24": "Access Revoked",
+            "25": "Rejected",
+            "26": "Unauthorized",
+            "27": "Error",
+            "99": "Other"
+          }
+        },
+        "dst_endpoint": {
+          "label": "Destination Endpoint",
+          "type": "network_endpoint",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "duration": {
+          "label": "Duration Milliseconds",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time": {
+          "label": "End Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time_dt": {
+          "label": "End Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "enrichments": {
+          "label": "Enrichments",
+          "type": "enrichment",
+          "array": true,
+          "requirement": "optional"
+        },
+        "file": {
+          "label": "File",
+          "type": "file",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "finding_info": {
+          "label": "Finding Information",
+          "type": "finding_info",
+          "array": false,
+          "requirement": "required"
+        },
+        "firewall_rule": {
+          "label": "Security Control Rule",
+          "type": "firewall_rule",
+          "array": false,
+          "requirement": "optional"
+        },
+        "impact": {
+          "label": "Impact",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "impact_id": {
+          "label": "Impact ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "impact_score": {
+          "label": "Impact Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_alert": {
+          "label": "Alert",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_declared_incident": {
+          "label": "Declared Incident",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_suspected_breach": {
+          "label": "Suspected Breach",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "malware": {
+          "label": "Malware",
+          "type": "malware",
+          "array": true,
+          "requirement": "optional"
+        },
+        "malware_scan_info": {
+          "label": "Malware Scan Info",
+          "type": "malware_scan_info",
+          "array": false,
+          "requirement": "optional"
+        },
+        "message": {
+          "label": "Message",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "metadata": {
+          "label": "Metadata",
+          "type": "metadata",
+          "array": false,
+          "requirement": "required"
+        },
+        "notes": {
+          "label": "Notes",
+          "type": "note",
+          "array": true,
+          "requirement": "optional"
+        },
+        "observables": {
+          "label": "Observables",
+          "type": "observable",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "osint": {
+          "label": "OSINT",
+          "type": "osint",
+          "array": true,
+          "requirement": "required"
+        },
+        "physical_site": {
+          "label": "Physical Site",
+          "type": "physical_site",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "policy": {
+          "label": "Policy",
+          "type": "policy",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority": {
+          "label": "Priority",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority_id": {
+          "label": "Priority ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "raw_data": {
+          "label": "Raw Data",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_hash": {
+          "label": "Raw Data Hash",
+          "type": "fingerprint",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_size": {
+          "label": "Raw Data Size",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "resources": {
+          "label": "Additional Resources",
+          "type": "resource_details",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "risk_details": {
+          "label": "Risk Details",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level": {
+          "label": "Risk Level",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level_id": {
+          "label": "Risk Level ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Info",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "risk_score": {
+          "label": "Risk Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity": {
+          "label": "Severity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity_id": {
+          "label": "Severity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Informational",
+            "2": "Low",
+            "3": "Medium",
+            "4": "High",
+            "5": "Critical",
+            "6": "Fatal",
+            "99": "Other"
+          }
+        },
+        "src_endpoint": {
+          "label": "Source Endpoint",
+          "type": "network_endpoint",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "src_url": {
+          "label": "Source URL",
+          "type": "url_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "start_time": {
+          "label": "Start Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "start_time_dt": {
+          "label": "Start Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "status": {
+          "label": "Status",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "status_code": {
+          "label": "Status Code",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_detail": {
+          "label": "Status Detail",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_id": {
+          "label": "Status ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "New",
+            "2": "In Progress",
+            "3": "Suppressed",
+            "4": "Resolved",
+            "5": "Archived",
+            "6": "Deleted",
+            "99": "Other"
+          }
+        },
+        "table": {
+          "label": "Table",
+          "type": "table",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "ticket": {
+          "label": "Ticket",
+          "type": "ticket",
+          "array": false,
+          "requirement": "optional"
+        },
+        "tickets": {
+          "label": "Tickets",
+          "type": "ticket",
+          "array": true,
+          "requirement": "optional"
+        },
+        "time": {
+          "label": "Event Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "time_dt": {
+          "label": "Event Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "timezone_offset": {
+          "label": "Timezone Offset",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "type_name": {
+          "label": "Type Name",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "type_uid": {
+          "label": "Type ID",
+          "type": "long_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "unmapped": {
+          "label": "Unmapped Data",
+          "type": "object",
+          "array": false,
+          "requirement": "optional"
+        },
+        "vendor_attributes": {
+          "label": "Vendor Attributes",
+          "type": "vendor_attributes",
+          "array": false,
+          "requirement": "optional"
+        },
+        "verdict": {
+          "label": "Verdict",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "verdict_id": {
+          "label": "Verdict ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "False Positive",
+            "2": "True Positive",
+            "3": "Disregard",
+            "4": "Suspicious",
+            "5": "Benign",
+            "6": "Test",
+            "7": "Insufficient Data",
+            "8": "Security Risk",
+            "9": "Managed Externally",
+            "10": "Duplicate",
+            "99": "Other"
+          }
+        }
+      },
+      "profiles": [
+        "cloud",
+        "datetime",
+        "host",
+        "incident",
+        "osint",
+        "physical_site",
+        "record_integrity",
+        "security_control"
+      ]
+    },
+    "2007": {
+      "name": "Application Security Posture Finding",
+      "attributes": {
+        "action": {
+          "label": "Action",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "action_id": {
+          "label": "Action ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Denied",
+            "3": "Observed",
+            "4": "Modified",
+            "99": "Other"
+          }
+        },
+        "activity_id": {
+          "label": "Activity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Create",
+            "2": "Update",
+            "3": "Close",
+            "99": "Other"
+          }
+        },
+        "activity_name": {
+          "label": "Activity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "actor": {
+          "label": "Actor",
+          "type": "actor",
+          "array": false,
+          "requirement": "optional"
+        },
+        "additional_firewall_rules": {
+          "label": "Additional Security Control Rules",
+          "type": "firewall_rule_evaluation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "api": {
+          "label": "API Details",
+          "type": "api",
+          "array": false,
+          "requirement": "optional"
+        },
+        "application": {
+          "label": "Related Application",
+          "type": "application",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "assignee": {
+          "label": "Assignee",
+          "type": "user",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee_group": {
+          "label": "Assignee Group",
+          "type": "group",
+          "array": false,
+          "requirement": "optional"
+        },
+        "attacks": {
+          "label": "MITRE ATT&CK® and ATLAS™ Details",
+          "type": "attack",
+          "array": true,
+          "requirement": "optional"
+        },
+        "attestation_list": {
+          "label": "Attestation List",
+          "type": "attestation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "authorizations": {
+          "label": "Authorization Information",
+          "type": "authorization",
+          "array": true,
+          "requirement": "optional"
+        },
+        "category_name": {
+          "label": "Category",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "category_uid": {
+          "label": "Category ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Uncategorized"
+          }
+        },
+        "class_name": {
+          "label": "Class",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "class_uid": {
+          "label": "Class ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Base Event"
+          }
+        },
+        "cloud": {
+          "label": "Cloud",
+          "type": "cloud",
+          "array": false,
+          "requirement": "required"
+        },
+        "comment": {
+          "label": "Comment",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "compliance": {
+          "label": "Related Compliance",
+          "type": "compliance",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "confidence": {
+          "label": "Confidence",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence_id": {
+          "label": "Confidence ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "99": "Other"
+          }
+        },
+        "confidence_score": {
+          "label": "Confidence Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "count": {
+          "label": "Count",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "device": {
+          "label": "Device",
+          "type": "device",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition": {
+          "label": "Disposition",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition_id": {
+          "label": "Disposition ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Blocked",
+            "3": "Quarantined",
+            "4": "Isolated",
+            "5": "Deleted",
+            "6": "Dropped",
+            "7": "Custom Action",
+            "8": "Approved",
+            "9": "Restored",
+            "10": "Exonerated",
+            "11": "Corrected",
+            "12": "Partially Corrected",
+            "13": "Uncorrected",
+            "14": "Delayed",
+            "15": "Detected",
+            "16": "No Action",
+            "17": "Logged",
+            "18": "Tagged",
+            "19": "Alert",
+            "20": "Count",
+            "21": "Reset",
+            "22": "Captcha",
+            "23": "Challenge",
+            "24": "Access Revoked",
+            "25": "Rejected",
+            "26": "Unauthorized",
+            "27": "Error",
+            "99": "Other"
+          }
+        },
+        "duration": {
+          "label": "Duration Milliseconds",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time": {
+          "label": "End Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time_dt": {
+          "label": "End Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "enrichments": {
+          "label": "Enrichments",
+          "type": "enrichment",
+          "array": true,
+          "requirement": "optional"
+        },
+        "finding_info": {
+          "label": "Finding Information",
+          "type": "finding_info",
+          "array": false,
+          "requirement": "required"
+        },
+        "firewall_rule": {
+          "label": "Security Control Rule",
+          "type": "firewall_rule",
+          "array": false,
+          "requirement": "optional"
+        },
+        "impact": {
+          "label": "Impact",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "impact_id": {
+          "label": "Impact ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "impact_score": {
+          "label": "Impact Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_alert": {
+          "label": "Alert",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_declared_incident": {
+          "label": "Declared Incident",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_suspected_breach": {
+          "label": "Suspected Breach",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "malware": {
+          "label": "Malware",
+          "type": "malware",
+          "array": true,
+          "requirement": "optional"
+        },
+        "malware_scan_info": {
+          "label": "Malware Scan Info",
+          "type": "malware_scan_info",
+          "array": false,
+          "requirement": "optional"
+        },
+        "message": {
+          "label": "Message",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "metadata": {
+          "label": "Metadata",
+          "type": "metadata",
+          "array": false,
+          "requirement": "required"
+        },
+        "notes": {
+          "label": "Notes",
+          "type": "note",
+          "array": true,
+          "requirement": "optional"
+        },
+        "observables": {
+          "label": "Observables",
+          "type": "observable",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "osint": {
+          "label": "OSINT",
+          "type": "osint",
+          "array": true,
+          "requirement": "required"
+        },
+        "physical_site": {
+          "label": "Physical Site",
+          "type": "physical_site",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "policy": {
+          "label": "Policy",
+          "type": "policy",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority": {
+          "label": "Priority",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority_id": {
+          "label": "Priority ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "raw_data": {
+          "label": "Raw Data",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_hash": {
+          "label": "Raw Data Hash",
+          "type": "fingerprint",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_size": {
+          "label": "Raw Data Size",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "remediation": {
+          "label": "Remediation Guidance",
+          "type": "remediation",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "resources": {
+          "label": "Affected Resources",
+          "type": "resource_details",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "risk_details": {
+          "label": "Risk Details",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level": {
+          "label": "Risk Level",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level_id": {
+          "label": "Risk Level ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Info",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "risk_score": {
+          "label": "Risk Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity": {
+          "label": "Severity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity_id": {
+          "label": "Severity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Informational",
+            "2": "Low",
+            "3": "Medium",
+            "4": "High",
+            "5": "Critical",
+            "6": "Fatal",
+            "99": "Other"
+          }
+        },
+        "src_url": {
+          "label": "Source URL",
+          "type": "url_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "start_time": {
+          "label": "Start Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "start_time_dt": {
+          "label": "Start Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "status": {
+          "label": "Status",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "status_code": {
+          "label": "Status Code",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_detail": {
+          "label": "Status Detail",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_id": {
+          "label": "Status ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "New",
+            "2": "In Progress",
+            "3": "Suppressed",
+            "4": "Resolved",
+            "5": "Archived",
+            "6": "Deleted",
+            "99": "Other"
+          }
+        },
+        "ticket": {
+          "label": "Ticket",
+          "type": "ticket",
+          "array": false,
+          "requirement": "optional"
+        },
+        "tickets": {
+          "label": "Tickets",
+          "type": "ticket",
+          "array": true,
+          "requirement": "optional"
+        },
+        "time": {
+          "label": "Event Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "time_dt": {
+          "label": "Event Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "timezone_offset": {
+          "label": "Timezone Offset",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "type_name": {
+          "label": "Type Name",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "type_uid": {
+          "label": "Type ID",
+          "type": "long_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "unmapped": {
+          "label": "Unmapped Data",
+          "type": "object",
+          "array": false,
+          "requirement": "optional"
+        },
+        "vendor_attributes": {
+          "label": "Vendor Attributes",
+          "type": "vendor_attributes",
+          "array": false,
+          "requirement": "optional"
+        },
+        "verdict": {
+          "label": "Verdict",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "verdict_id": {
+          "label": "Verdict ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "False Positive",
+            "2": "True Positive",
+            "3": "Disregard",
+            "4": "Suspicious",
+            "5": "Benign",
+            "6": "Test",
+            "7": "Insufficient Data",
+            "8": "Security Risk",
+            "9": "Managed Externally",
+            "10": "Duplicate",
+            "99": "Other"
+          }
+        },
+        "vulnerabilities": {
+          "label": "Vulnerabilities",
+          "type": "vulnerability",
+          "array": true,
+          "requirement": "recommended"
+        }
+      },
+      "profiles": [
+        "cloud",
+        "datetime",
+        "host",
+        "incident",
+        "osint",
+        "physical_site",
+        "record_integrity",
+        "security_control"
+      ]
+    },
+    "2008": {
+      "name": "IAM Analysis Finding",
+      "attributes": {
+        "access_analysis_result": {
+          "label": "Access Analysis Result",
+          "type": "access_analysis_result",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "action": {
+          "label": "Action",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "action_id": {
+          "label": "Action ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Denied",
+            "3": "Observed",
+            "4": "Modified",
+            "99": "Other"
+          }
+        },
+        "activity_id": {
+          "label": "Activity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Create",
+            "2": "Update",
+            "3": "Close",
+            "99": "Other"
+          }
+        },
+        "activity_name": {
+          "label": "Activity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "actor": {
+          "label": "Actor",
+          "type": "actor",
+          "array": false,
+          "requirement": "optional"
+        },
+        "additional_firewall_rules": {
+          "label": "Additional Security Control Rules",
+          "type": "firewall_rule_evaluation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "api": {
+          "label": "API Details",
+          "type": "api",
+          "array": false,
+          "requirement": "optional"
+        },
+        "applications": {
+          "label": "Applications",
+          "type": "application",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "assignee": {
+          "label": "Assignee",
+          "type": "user",
+          "array": false,
+          "requirement": "optional"
+        },
+        "assignee_group": {
+          "label": "Assignee Group",
+          "type": "group",
+          "array": false,
+          "requirement": "optional"
+        },
+        "attacks": {
+          "label": "MITRE ATT&CK® and ATLAS™ Details",
+          "type": "attack",
+          "array": true,
+          "requirement": "optional"
+        },
+        "attestation_list": {
+          "label": "Attestation List",
+          "type": "attestation",
+          "array": true,
+          "requirement": "optional"
+        },
+        "authorizations": {
+          "label": "Authorization Information",
+          "type": "authorization",
+          "array": true,
+          "requirement": "optional"
+        },
+        "category_name": {
+          "label": "Category",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "category_uid": {
+          "label": "Category ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Uncategorized"
+          }
+        },
+        "class_name": {
+          "label": "Class",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "class_uid": {
+          "label": "Class ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Base Event"
+          }
+        },
+        "cloud": {
+          "label": "Cloud",
+          "type": "cloud",
+          "array": false,
+          "requirement": "required"
+        },
+        "comment": {
+          "label": "Comment",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence": {
+          "label": "Confidence",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "confidence_id": {
+          "label": "Confidence ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "99": "Other"
+          }
+        },
+        "confidence_score": {
+          "label": "Confidence Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "count": {
+          "label": "Count",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "device": {
+          "label": "Device",
+          "type": "device",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition": {
+          "label": "Disposition",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "disposition_id": {
+          "label": "Disposition ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Allowed",
+            "2": "Blocked",
+            "3": "Quarantined",
+            "4": "Isolated",
+            "5": "Deleted",
+            "6": "Dropped",
+            "7": "Custom Action",
+            "8": "Approved",
+            "9": "Restored",
+            "10": "Exonerated",
+            "11": "Corrected",
+            "12": "Partially Corrected",
+            "13": "Uncorrected",
+            "14": "Delayed",
+            "15": "Detected",
+            "16": "No Action",
+            "17": "Logged",
+            "18": "Tagged",
+            "19": "Alert",
+            "20": "Count",
+            "21": "Reset",
+            "22": "Captcha",
+            "23": "Challenge",
+            "24": "Access Revoked",
+            "25": "Rejected",
+            "26": "Unauthorized",
+            "27": "Error",
+            "99": "Other"
+          }
+        },
+        "duration": {
+          "label": "Duration Milliseconds",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time": {
+          "label": "End Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "end_time_dt": {
+          "label": "End Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "enrichments": {
+          "label": "Enrichments",
+          "type": "enrichment",
+          "array": true,
+          "requirement": "optional"
+        },
+        "finding_info": {
+          "label": "Finding Information",
+          "type": "finding_info",
+          "array": false,
+          "requirement": "required"
+        },
+        "firewall_rule": {
+          "label": "Security Control Rule",
+          "type": "firewall_rule",
+          "array": false,
+          "requirement": "optional"
+        },
+        "identity_activity_metrics": {
+          "label": "Identity Activity Metrics",
+          "type": "identity_activity_metrics",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "impact": {
+          "label": "Impact",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "impact_id": {
+          "label": "Impact ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "impact_score": {
+          "label": "Impact Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_alert": {
+          "label": "Alert",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "is_declared_incident": {
+          "label": "Declared Incident",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "is_suspected_breach": {
+          "label": "Suspected Breach",
+          "type": "boolean_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "malware": {
+          "label": "Malware",
+          "type": "malware",
+          "array": true,
+          "requirement": "optional"
+        },
+        "malware_scan_info": {
+          "label": "Malware Scan Info",
+          "type": "malware_scan_info",
+          "array": false,
+          "requirement": "optional"
+        },
+        "message": {
+          "label": "Message",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "metadata": {
+          "label": "Metadata",
+          "type": "metadata",
+          "array": false,
+          "requirement": "required"
+        },
+        "notes": {
+          "label": "Notes",
+          "type": "note",
+          "array": true,
+          "requirement": "optional"
+        },
+        "observables": {
+          "label": "Observables",
+          "type": "observable",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "osint": {
+          "label": "OSINT",
+          "type": "osint",
+          "array": true,
+          "requirement": "required"
+        },
+        "permission_analysis_results": {
+          "label": "Permission Analysis Results",
+          "type": "permission_analysis_result",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "physical_site": {
+          "label": "Physical Site",
+          "type": "physical_site",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "policy": {
+          "label": "Policy",
+          "type": "policy",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority": {
+          "label": "Priority",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "priority_id": {
+          "label": "Priority ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "raw_data": {
+          "label": "Raw Data",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_hash": {
+          "label": "Raw Data Hash",
+          "type": "fingerprint",
+          "array": false,
+          "requirement": "optional"
+        },
+        "raw_data_size": {
+          "label": "Raw Data Size",
+          "type": "long_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "remediation": {
+          "label": "Remediation Guidance",
+          "type": "remediation",
+          "array": false,
+          "requirement": "optional"
+        },
+        "resources": {
+          "label": "Affected Resources",
+          "type": "resource_details",
+          "array": true,
+          "requirement": "recommended"
+        },
+        "risk_details": {
+          "label": "Risk Details",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level": {
+          "label": "Risk Level",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "risk_level_id": {
+          "label": "Risk Level ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional",
+          "enum": {
+            "0": "Info",
+            "1": "Low",
+            "2": "Medium",
+            "3": "High",
+            "4": "Critical",
+            "99": "Other"
+          }
+        },
+        "risk_score": {
+          "label": "Risk Score",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity": {
+          "label": "Severity",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "severity_id": {
+          "label": "Severity ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "required",
+          "enum": {
+            "0": "Unknown",
+            "1": "Informational",
+            "2": "Low",
+            "3": "Medium",
+            "4": "High",
+            "5": "Critical",
+            "6": "Fatal",
+            "99": "Other"
+          }
+        },
+        "src_url": {
+          "label": "Source URL",
+          "type": "url_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "start_time": {
+          "label": "Start Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "start_time_dt": {
+          "label": "Start Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "status": {
+          "label": "Status",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "status_code": {
+          "label": "Status Code",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_detail": {
+          "label": "Status Detail",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "status_id": {
+          "label": "Status ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "New",
+            "2": "In Progress",
+            "3": "Suppressed",
+            "4": "Resolved",
+            "5": "Archived",
+            "6": "Deleted",
+            "99": "Other"
+          }
+        },
+        "ticket": {
+          "label": "Ticket",
+          "type": "ticket",
+          "array": false,
+          "requirement": "optional"
+        },
+        "tickets": {
+          "label": "Tickets",
+          "type": "ticket",
+          "array": true,
+          "requirement": "optional"
+        },
+        "time": {
+          "label": "Event Time",
+          "type": "timestamp_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "time_dt": {
+          "label": "Event Time (datetime)",
+          "type": "datetime_t",
+          "array": false
+        },
+        "timezone_offset": {
+          "label": "Timezone Offset",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "type_name": {
+          "label": "Type Name",
+          "type": "string_t",
+          "array": false,
+          "requirement": "optional"
+        },
+        "type_uid": {
+          "label": "Type ID",
+          "type": "long_t",
+          "array": false,
+          "requirement": "required"
+        },
+        "unmapped": {
+          "label": "Unmapped Data",
+          "type": "object",
+          "array": false,
+          "requirement": "optional"
+        },
+        "user": {
+          "label": "User",
+          "type": "user",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "vendor_attributes": {
+          "label": "Vendor Attributes",
+          "type": "vendor_attributes",
+          "array": false,
+          "requirement": "optional"
+        },
+        "verdict": {
+          "label": "Verdict",
+          "type": "string_t",
+          "array": false,
+          "requirement": "recommended"
+        },
+        "verdict_id": {
+          "label": "Verdict ID",
+          "type": "integer_t",
+          "array": false,
+          "requirement": "recommended",
+          "enum": {
+            "0": "Unknown",
+            "1": "False Positive",
+            "2": "True Positive",
+            "3": "Disregard",
+            "4": "Suspicious",
+            "5": "Benign",
+            "6": "Test",
+            "7": "Insufficient Data",
+            "8": "Security Risk",
+            "9": "Managed Externally",
+            "10": "Duplicate",
+            "99": "Other"
+          }
+        }
+      },
+      "profiles": [
+        "cloud",
+        "datetime",
+        "host",
+        "incident",
+        "osint",
+        "physical_site",
+        "record_integrity",
+        "security_control"
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ocsf-ui-renderer-consumer-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "ocsf-ui-renderer": "file:../../ocsf-ui-renderer-0.4.0.tgz",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "@cloudscape-design/global-styles": "1.0.73"
+  },
+  "devDependencies": {
+    "vite": "^7.3.6",
+    "typescript": "^5.9.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4"
+  }
+}

@@ -1,0 +1,74 @@
+/* ---------------------------------------------------------------------------
+ * PathRail — the third page column, row-aligned to the detail panel.
+ *
+ * The panel and the rail share ONE positioning context (.ocsf-split) so a rail
+ * entry positioned at `top: Ypx` lines up with the value at the same Y in the
+ * panel. Each entry is absolutely positioned; PathRail.tsx computes the tops
+ * from measured marker positions.
+ *
+ * Colours/sizes are Cloudscape design tokens (runtime custom properties with
+ * the token default as fallback) — no hardcoded values beyond those fallbacks.
+ * ------------------------------------------------------------------------- */
+
+/* Two side-by-side columns: detail panel (flexible) | path rail (fixed). */
+.ocsf-split {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ocsf-space-l, 20px);
+  container: ocsf-detail / inline-size;
+}
+
+/* The panel column establishes the coordinate space the rail measures against. */
+.ocsf-split__panel {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The rail column: fixed width, its entries absolutely placed by measured Y. */
+.ocsf-rail {
+  position: relative;
+  flex: 0 0 clamp(230px, 26%, 320px);
+  width: clamp(230px, 26%, 320px);
+  align-self: stretch;
+  box-sizing: border-box;
+  padding-left: var(--ocsf-space-l, 20px);
+  border-left: 1px solid var(--ocsf-divider, #c6c6cd);
+}
+
+/*
+ * One path, absolutely positioned at its value's measured Y. Because the panel
+ * and rail share the .ocsf-split box, `top` is the same coordinate space as the
+ * value in the panel, so the path and its value sit on the same horizontal line.
+ */
+.ocsf-rail__entry {
+  position: absolute;
+  left: var(--ocsf-space-l, 20px);
+  right: 0;
+  line-height: 1.2;
+}
+
+.ocsf-rail__code {
+  font-family: var(--ocsf-mono, monospace);
+  font-size: var(--ocsf-small, 12px);
+  color: var(--ocsf-text-secondary, #424650);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+
+.ocsf-rail__entry {
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: start;
+  cursor: pointer;
+}
+.ocsf-rail__entry:focus-visible {
+  outline: 2px solid var(--ocsf-highlight, #0972d3);
+  outline-offset: 3px;
+}
+.ocsf-rail__entry:hover .ocsf-rail__code { text-decoration: underline; }
+@container ocsf-detail (max-width: 860px) {
+  .ocsf-rail { display: none; }
+}

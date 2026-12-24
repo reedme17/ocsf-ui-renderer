@@ -1,0 +1,28 @@
+/* ---------------------------------------------------------------------------
+ * App-level overrides.
+ *
+ * Side-navigation link layout: by default Cloudscape lays a link's `info` slot
+ * to the RIGHT of the link text (its `--link-with-info` list item is
+ * `display: flex; align-items: baseline`, and `.info` gets a left margin). We
+ * want the secondary text (the Security Hub bucket) STACKED BENEATH the label
+ * instead. Cloudscape exposes no prop for that, so we override the internal
+ * layout — matched by the STABLE part of the scoped class name (the hash suffix
+ * varies by version; the `list-item--link-with-info` / `info` stems do not),
+ * and scoped under `.ocsf-nav` so it only affects this app's navigation.
+ * ------------------------------------------------------------------------- */
+
+/* Stack label over info: column layout, aligned to the start (left) edge. */
+.ocsf-nav [class*="list-item--link-with-info"] {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Drop the left margin the info slot uses when it sits to the right. */
+.ocsf-nav [class*="list-item--link-with-info"] [class*="awsui_info"] {
+  margin-inline-start: 0;
+}
+
+
+.ocsf-nav { overflow-wrap: anywhere; }
+.ocsf-nav [class*="list-item--link-with-info"] > * { min-width: 0; max-width: 100%; }
+.ocsf-nav [class*="awsui_info"] { white-space: normal; overflow-wrap: anywhere; }

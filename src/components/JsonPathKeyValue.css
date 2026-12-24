@@ -1,0 +1,185 @@
+/* ---------------------------------------------------------------------------
+ * Key-value row styling for JsonPathKeyValue.
+ *
+ * Ports the custom KeyValueRow look from the reference console
+ * (AgentInventory.tsx / AgentInventory.scss): a fixed-width label column, a
+ * value column, and a divider line between rows. Cloudscape has no native
+ * primitive for that left-label / right-value / divider layout — its
+ * <KeyValuePairs> stacks the label above the value in a grid — so this is a
+ * custom component, exactly as the reference is.
+ *
+ * Every value here is a Cloudscape DESIGN TOKEN (referenced by its runtime CSS
+ * custom property, with the token's own default as the fallback), never a
+ * hardcoded colour or magic pixel. That mirrors the reference SCSS, which uses
+ * awsui.$color-border-divider-secondary, $space-scaled-xs, $font-family-
+ * monospace, etc. — so the rows track the active Cloudscape theme (light/dark)
+ * rather than being hand-painted.
+ * ------------------------------------------------------------------------- */
+
+/*
+ * Panel content wrapper. Cloudscape's <Table> already scrolls horizontally on
+ * its own (overflow-x: auto), but a flex/grid ancestor defaults to
+ * min-width: auto, which refuses to shrink below its content's intrinsic width
+ * — so a wide table (e.g. the 8-10 column IAM access-chain tables) would push
+ * the whole page wider and change the apparent zoom instead of scrolling in
+ * place. Allowing this wrapper to shrink lets each table's own overflow engage,
+ * keeping the page width fixed. No colours or fixed sizes — a pure layout fix.
+ */
+.ocsf-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/*
+ * Cell text wrapping inside every Table that lives in a panel. Cloudscape's
+ * `wrapLines` prop wraps at natural break points but does NOT break long
+ * unbreakable tokens (ARNs, opaque ids), so a single long ARN in a cell would
+ * still widen the row and, transitively, the page. Scoping these rules to
+ * `.ocsf-panel td` keeps the effect limited to panel-owned tables. No colours
+ * or sizes touched.
+ */
+.ocsf-panel td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/*
+ * The detail panel key-value list: two columns, label | value, one pair per
+ * row, with a divider between rows (the AgentInventory look). The JSON path is
+ * NOT shown here — every value plants a hidden .ocsf-path-marker that the
+ * page-level PathRail (third column) collects and lists on the right.
+ */
+.ocsf-kv {
+  display: flex;
+  flex-direction: column;
+}
+
+/* One label/value row with a divider beneath it. */
+.ocsf-kv__row {
+  display: flex;
+  width: 100%;
+  border-bottom: 1px solid
+    var(--ocsf-divider-subtle, #ebebf0);
+}
+
+.ocsf-kv__row:last-child {
+  border-bottom: none;
+}
+
+/* Fixed-width label column (40%), matching AgentInventory. */
+.ocsf-kv__label {
+  width: 40%;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: var(--ocsf-space-xs, 8px) var(--ocsf-space-s, 12px)
+    var(--ocsf-space-xs, 8px) 0;
+  /* Break long unbreakable tokens (ARNs, ids) so they wrap instead of widening. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ocsf-kv__value {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--ocsf-space-xs, 8px) var(--ocsf-space-s, 12px);
+  /* A long ARN / path in a value must wrap, not push the page wider. */
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* A header row whose content spans the full width (no label/value split). */
+.ocsf-kv__span {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: var(--ocsf-space-xs, 8px) 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/*
+ * Path markers are measured by the PathRail to align each path to its value's
+ * vertical position. The marker is absolutely positioned so it takes NO space in
+ * flow (an in-flow inline-block would add an anonymous line box beneath every
+ * value — extra spacing — and would measure BELOW the value rather than at it).
+ * With top/left auto it keeps its STATIC position, so getBoundingClientRect
+ * returns the value's own top line. `display: none` would collapse it to Y=0.
+ */
+.ocsf-path-marker {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/*
+ * Positioning context for a lone PathMarker placed next to a value in a custom
+ * layout (header lines, table cells) so the absolute marker measures at that
+ * value's own top rather than against a distant positioned ancestor.
+ */
+.ocsf-anchor {
+  position: relative;
+}
+
+/*
+ * Every key-value list is a SINGLE COLUMN: one label/value pair per row.
+ * Callers may still pass a `columns` prop for API compatibility; it is ignored.
+ */
+
+/* Titled groups stack one above the next; each group is itself single-column. */
+.ocsf-kv-groups {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--ocsf-space-m, 16px);
+}
+
+.ocsf-kv-group__title {
+  padding-bottom: var(--ocsf-space-xxs, 4px);
+}
+
+/*
+ * Raw-JSON / policy-document blocks. Cloudscape's Box variant="pre" renders a
+ * native <pre>, which inherits white-space: pre and NEVER wraps — a single long
+ * policy line or ARN then forces the whole page wider (the zoom/layout bug).
+ * This wrapper makes such a <pre> wrap while preserving indentation, so the
+ * block stays inside the content pane. white-space: pre-wrap keeps the 2-space
+ * JSON.stringify indentation; overflow-wrap breaks the long unbreakable tokens.
+ */
+.ocsf-pre-wrap pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+
+/* Keep the original field/value layout on desktop, but make narrow columns
+ * readable. Paths move into the detail panel instead of disappearing. */
+@container ocsf-detail (max-width: 860px) {
+  .ocsf-kv__value, .ocsf-kv__span { display: flex; flex-direction: column; }
+  .ocsf-kv__value > .ocsf-path-marker, .ocsf-kv__span > .ocsf-path-marker { order: 1; }
+  .ocsf-path-marker {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    margin-block: 2px;
+    overflow: visible;
+    font-family: var(--ocsf-mono, monospace);
+    font-size: var(--ocsf-small, 12px);
+    color: var(--ocsf-text-secondary, #424650);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+.ocsf-path-highlight {
+  outline: 2px solid var(--ocsf-highlight, #0972d3);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.ocsf-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.ocsf-split--no-paths .ocsf-path-marker { display: none; }
